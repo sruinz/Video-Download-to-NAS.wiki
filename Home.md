@@ -692,6 +692,20 @@ Extension works on all sites supported by yt-dlp:
 
 ### File Operations
 
+#### Rename
+1. Select file
+2. Click "Rename" button (pencil icon)
+3. Enter new filename
+4. File extension is automatically preserved
+5. Confirm
+6. File renamed on disk and database
+
+**Security Features:**
+- Path traversal prevention
+- Invalid character filtering
+- Duplicate filename detection
+- User permission check
+
 #### Download
 1. Select file
 2. Click "Download" button
@@ -1271,6 +1285,71 @@ services:
         max-size: "10m"
         max-file: "3"
 ```
+
+### Proxy Configuration
+
+VDTN supports various proxy protocols for downloading content through proxy servers or VPNs.
+
+#### Supported Proxy Types
+- HTTP/HTTPS Proxy
+- SOCKS5 Proxy
+- Cloudflare WARP
+- WireGuard VPN
+- OpenVPN
+- Other standard proxy protocols
+
+#### Basic Setup
+
+**1. Environment Variable**
+```env
+# .env file
+PROXY=socks5://proxy-server:1080
+```
+
+**2. Docker Compose**
+```yaml
+services:
+  backend:
+    environment:
+      - PROXY=socks5://warp:1080
+```
+
+#### Cloudflare WARP Example
+
+```yaml
+services:
+  warp:
+    image: caomingjun/warp:latest
+    container_name: warp
+    restart: unless-stopped
+    ports:
+      - "1080:1080"
+    networks:
+      - warp-net
+
+  backend:
+    environment:
+      - PROXY=socks5://warp:1080
+    networks:
+      - vdtn-network
+      - warp-net
+    depends_on:
+      - warp
+
+networks:
+  warp-net:
+    driver: bridge
+```
+
+#### Verification
+
+Check logs to confirm proxy usage:
+```bash
+docker-compose logs -f backend
+# Look for: "[Download] Using proxy: socks5://warp:1080"
+```
+
+For detailed setup instructions, see [PROXY_SETUP_GUIDE.md](PROXY_SETUP_GUIDE.md)
 
 
 ---
@@ -1901,6 +1980,23 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.6 (2025-12-04)
+- **File Rename**: Added file rename functionality in library
+  - Security validation (path traversal prevention, invalid character filtering)
+  - Automatic file extension preservation
+  - Duplicate filename detection
+  - Real-time input validation
+  - Full Korean/English support
+  - **Thumbnail sync rename**: Thumbnails are renamed together with video files
+- **Download Folder Organization**: Added user-configurable folder organization
+  - Root, date-based, site-based, and combined modes
+  - Two-step selection UI
+  - Telegram bot integration
+- **Bug Fixes**:
+  - Improved thumbnail deletion logic (support for all image formats)
+  - Fixed thumbnail local storage (use local file path instead of original URL)
+  - Improved thumbnail rename logic during file rename
+
 ### v1.1.5 (2025-11-24)
 - Wiki documentation added (Korean/English)
 - Documentation and version info corrections
@@ -1972,7 +2068,7 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2025-11-24  
-**Version:** 1.1.5  
-**Documentation Version:** 1.0
+**Last Updated:** 2025-12-04  
+**Version:** 1.1.6  
+**Documentation Version:** 1.1
 
