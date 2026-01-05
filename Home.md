@@ -1980,6 +1980,14 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.7 (2025-01-05)
+- **Video Metadata Display**: Added video metadata viewing feature in library
+  - Resolution badge display (top-right of thumbnail)
+  - Detailed metadata modal (resolution, codec, bitrate, framerate)
+  - Automatic metadata extraction during download
+  - Batch metadata extraction for existing files (Super Admin)
+  - Improved resolution display for vertical videos
+
 ### v1.1.6 (2025-12-04)
 - **File Rename**: Added file rename functionality in library
   - Security validation (path traversal prevention, invalid character filtering)
@@ -2068,7 +2076,7 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2025-12-04  
-**Version:** 1.1.6  
+**Last Updated:** 2025-01-05  
+**Version:** 1.1.7  
 **Documentation Version:** 1.1
 
