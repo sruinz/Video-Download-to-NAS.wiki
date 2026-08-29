@@ -1980,7 +1980,14 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
-### v1.1.7 (2025-01-05)
+### v1.1.8 (2026-08-30)
+- **Role-Based Request Limits**: Applied role-based download request limits to `/rest` and `/api/download`, with user-specific limits taking precedence over role defaults
+- **Sequential Server Execution**: Processes download requests sequentially to stabilize execution order and resource usage
+- **Rate-Limit Response Headers**: Provides response headers so clients can determine the wait time after an HTTP 429 rate-limit response and retry
+- **Origin Server 429 Automatic Retry**: When an origin server returns HTTP 429, the server waits 30 or 60 seconds before retrying automatically
+- **Per-Request File Isolation and Result Preservation**: Separates working files by request and preserves every result file produced by a single request
+
+### v1.1.7 (2026-01-05)
 - **Video Metadata Display**: Added video metadata viewing feature in library
   - Resolution badge display (top-right of thumbnail)
   - Detailed metadata modal (resolution, codec, bitrate, framerate)
@@ -2076,7 +2083,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2025-01-05  
-**Version:** 1.1.7  
+**Last Updated:** 2026-08-30<br>
+**Version:** 1.1.8<br>
 **Documentation Version:** 1.1
-
