@@ -1980,6 +1980,9 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.8-1 (2026-09-03)
+- **Shared-Link Unicode Filenames**: Anonymous, download-enabled share links now deliver filenames containing Korean, Unicode, spaces, or special characters with an RFC-compliant `Content-Disposition` header
+
 ### v1.1.8 (2026-08-30)
 - **Role-Based Request Limits**: Applied role-based download request limits to `/rest` and `/api/download`, with user-specific limits taking precedence over role defaults
 - **Sequential Server Execution**: Processes download requests sequentially to stabilize execution order and resource usage
@@ -2083,6 +2086,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-08-30<br>
-**Version:** 1.1.8<br>
+**Last Updated:** 2026-09-03<br>
+**Version:** 1.1.8-1<br>
 **Documentation Version:** 1.1
