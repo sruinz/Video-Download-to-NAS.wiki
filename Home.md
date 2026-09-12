@@ -340,6 +340,14 @@ Rate limits can be configured in Settings > Download Settings:
 4. Complete authentication
 5. Can use both methods afterwards
 
+### Administrator Recovery Login (1.1.8-2)
+
+When local login is disabled, access the NAS directly through an internal IP over HTTP, such as `http://192.168.0.11:3000`, to display the administrator recovery button. Only a super administrator can use this login. Internal IPv6, loopback, and link-local IP addresses are also supported; HTTPS, domain names, and reverse-proxy access do not enable recovery login.
+
+The backend enforces the same restriction on password authentication through `/api/login` and `/rest`. SSO and API token authentication remain available. If local login is enabled, existing password login behavior is retained. Internal recovery remains available even if SSO providers cannot be loaded.
+
+Update the backend and frontend together. The reverse proxy must preserve the original Host and forwarding headers. See the [Administrator recovery login guide](https://github.com/sruinz/Video-Download-to-NAS/blob/main/Video-Download-to-NAS/LOCAL_LOGIN_RECOVERY.md) for configuration and access limitations.
+
 ### SSO Security
 
 #### Security Features
@@ -1980,6 +1988,12 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.8-2 (2026-09-12)
+
+- **Administrator Recovery Login**: When local login is disabled, only super administrators connecting directly to an internal IP over HTTP can use recovery login.
+- **Reverse-Proxy Access**: Hides the administrator login button and blocks username/password authentication through `/api/login` and `/rest`, while retaining SSO and API token authentication.
+- **Login Screen and Proxy Handling**: Preserves upstream proxy information in the bundled Nginx and keeps password forms hidden until settings are verified.
+
 ### v1.1.8-1 (2026-09-03)
 - **Shared-Link Unicode Filenames**: Anonymous, download-enabled share links now deliver filenames containing Korean, Unicode, spaces, or special characters with an RFC-compliant `Content-Disposition` header
 
@@ -2086,6 +2100,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-09-03<br>
-**Version:** 1.1.8-1<br>
+**Last Updated:** 2026-09-12<br>
+**Version:** 1.1.8-2<br>
 **Documentation Version:** 1.1
