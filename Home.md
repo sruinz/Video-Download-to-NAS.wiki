@@ -698,6 +698,9 @@ Extension works on all sites supported by yt-dlp:
 - Real-time search
 - Case-insensitive
 
+#### Fractional Duration Recovery (1.1.9)
+Some download sources report a media duration with a fractional second. Version 1.1.9 stores new durations as whole seconds and repairs existing fractional duration records when the backend starts. If a library was previously empty because of this issue, restart the backend; do not re-download files or run library sync.
+
 ### File Operations
 
 #### Rename
@@ -1988,6 +1991,11 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.9 (2026-09-21)
+
+- **Library Duration Recovery**: Normalizes fractional media durations before saving new downloads and repairs existing fractional duration records at backend startup.
+- **Library Loading Reliability**: A malformed duration in one file can no longer prevent the entire owner's library from loading. No file re-download or library synchronization is required.
+
 ### v1.1.8-2 (2026-09-12)
 
 - **Administrator Recovery Login**: When local login is disabled, only super administrators connecting directly to an internal IP over HTTP can use recovery login.
@@ -2100,6 +2108,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-09-12<br>
-**Version:** 1.1.8-2<br>
+**Last Updated:** 2026-09-21<br>
+**Version:** 1.1.9<br>
 **Documentation Version:** 1.1
