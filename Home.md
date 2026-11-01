@@ -1991,6 +1991,10 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.10 (2026-11-01)
+
+- **Download Filename Preservation**: Fixed distorted filenames when downloads were initiated via browser extension or API with URLs or video IDs as the filename parameter, ensuring the actual video title extracted by yt-dlp is preserved.
+
 ### v1.1.9 (2026-09-21)
 
 - **Library Duration Recovery**: Normalizes fractional media durations before saving new downloads and repairs existing fractional duration records at backend startup.
@@ -2108,6 +2112,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-09-21<br>
-**Version:** 1.1.9<br>
+**Last Updated:** 2026-11-01<br>
+**Version:** 1.1.10<br>
 **Documentation Version:** 1.1
