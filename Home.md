@@ -1991,6 +1991,13 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.11 (2026-11-21)
+
+- **Multi-View Library & Public Board**: Added Grid, List (with sortable column headers), and Folder views (actual NAS paths plus grouping by Month, Site, or Uploader) with full file action parity across every view.
+- **Browse Mode Switcher**: Added selectable Infinite Scroll and Pagination (`12 / 24 / 48 / 96` items per page) modes saved in `localStorage`.
+- **Repeat & Shuffle Playback**: Added Repeat All, Repeat One, and Shuffle playback controls to the media player, plus playlist continuity on Public Board.
+- **Support Links**: Added Buy Me a Coffee support links to the footer and Account Settings modal.
+
 ### v1.1.10 (2026-11-01)
 
 - **Download Filename Preservation**: Fixed distorted filenames when downloads were initiated via browser extension or API with URLs or video IDs as the filename parameter, ensuring the actual video title extracted by yt-dlp is preserved.
@@ -2112,6 +2119,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-11-01<br>
-**Version:** 1.1.10<br>
+**Last Updated:** 2026-11-21<br>
+**Version:** 1.1.11<br>
 **Documentation Version:** 1.1
