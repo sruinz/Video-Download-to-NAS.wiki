@@ -116,6 +116,7 @@ Video Download to NAS (VDTN) is a self-hosted media archiving tool based on yt-d
 - Create share link
 - Publish to public board
 - Play with video player
+- View detailed metadata
 
 ### 4. File Sharing
 
@@ -701,6 +702,144 @@ Extension works on all sites supported by yt-dlp:
 #### Fractional Duration Recovery (1.1.9)
 Some download sources report a media duration with a fractional second. Version 1.1.9 stores new durations as whole seconds and repairs existing fractional duration records when the backend starts. If a library was previously empty because of this issue, restart the backend; do not re-download files or run library sync.
 
+### Download Folder Organization
+
+#### Folder Organization Options
+
+VDTN provides folder organization features to automatically organize downloaded files.
+
+**Settings Location:**
+1. Click profile icon after login
+2. Select "Account Settings"
+3. Click "Download Folder Organization" tab
+
+#### Organization Modes
+
+**1. Root**
+```
+downloads/username/
+├── video1.mp4
+├── video2.mp4
+└── audio.mp3
+```
+- Save all files directly under user folder
+- Simplest structure
+- May become difficult to manage with many files
+
+**2. Date**
+```
+downloads/username/
+├── 2025-12-04/
+│   ├── video1.mp4
+│   └── video2.mp4
+└── 2025-12-05/
+    └── audio.mp3
+```
+- Create folders by download date
+- Organize files chronologically
+- Easy to find files from specific dates
+
+**3. Site**
+```
+downloads/username/
+├── site_a/
+│   ├── video1.mp4
+│   └── video2.mp4
+├── site_b/
+│   └── video3.mp4
+└── site_c/
+    └── audio.mp3
+```
+- Create folders by source site
+- Classify files by site
+- Easy to find files from specific sites
+
+**4. Date + Site**
+```
+downloads/username/
+├── 2025-12-04/
+│   ├── site_a/
+│   │   ├── video1.mp4
+│   │   └── video2.mp4
+│   └── site_b/
+│       └── video3.mp4
+└── 2025-12-05/
+    └── site_c/
+        └── audio.mp3
+```
+- Create site folders within date folders
+- Most systematic structure
+- Searchable by both date and site
+
+**5. Site + Date**
+```
+downloads/username/
+├── site_a/
+│   ├── 2025-12-04/
+│   │   ├── video1.mp4
+│   │   └── video2.mp4
+│   └── 2025-12-05/
+│       └── video3.mp4
+└── site_c/
+    └── 2025-12-05/
+        └── audio.mp3
+```
+- Create date folders within site folders
+- Site-centric organization
+- Easy to check chronological files for specific sites
+
+#### Configuration Steps
+
+**Step 1: Select Base Organization**
+- Root
+- Date
+- Site
+- Combination
+
+**Step 2: Select Combination Mode (if Combination selected)**
+- Date + Site
+- Site + Date
+
+**Save:**
+- Click "Save" button
+- Settings applied immediately
+- New structure applied to subsequent downloads
+
+#### Important Notes
+
+**Existing Files:**
+- Folder organization changes apply only to **newly downloaded files**
+- Already downloaded files are not moved
+- Manual reorganization needed for existing files
+
+**Telegram Bot:**
+- Files downloaded via Telegram bot follow same folder organization
+- Works independently from bot settings
+- Follows per-user folder organization settings
+
+**File Search:**
+- VDTN library displays all files regardless of folder structure
+- Search and filtering functions work normally
+- Actual file paths stored in database
+
+#### Recommendations
+
+**Few Files (< 100):**
+- Root or Date recommended
+- Simple structure for quick access
+
+**Many Files (> 100):**
+- Date + Site or Site + Date recommended
+- Systematic organization for easy management
+
+**Specific Site Focus:**
+- Site or Site + Date recommended
+- Site-centric classification
+
+**Chronological Organization:**
+- Date or Date + Site recommended
+- Organization by timeline
+
 ### File Operations
 
 #### Rename
@@ -716,6 +855,11 @@ Some download sources report a media duration with a fractional second. Version 
 - Invalid character filtering
 - Duplicate filename detection
 - User permission check
+
+**Thumbnail Synchronization:**
+- Thumbnail automatically renamed when file is renamed
+- Thumbnail filename stays synchronized with original filename
+- Supports all image formats (jpg, png, webp, etc.)
 
 #### Download
 1. Select file
@@ -743,6 +887,21 @@ Some download sources report a media duration with a fractional second. Version 
 2. Click "Publish Publicly" button
 3. Confirm
 4. Display on public board
+
+#### View Metadata
+1. Select file
+2. Click "Info" button (ℹ️ icon)
+3. View detailed metadata modal:
+   - Resolution (e.g., 1080p, 720p)
+   - Video codec (e.g., H.264, VP9)
+   - Audio codec (e.g., AAC, Opus)
+   - Bitrate (e.g., 2.5 Mbps)
+   - Framerate (e.g., 30 fps, 60 fps)
+   - File size
+   - Duration
+   - Download date
+
+**Note:** Metadata is automatically extracted during download and stored in the database. For vertical videos (e.g., 1080x1920), the resolution is displayed as the smaller dimension (1080p).
 
 ### Video Player
 
@@ -1991,6 +2150,13 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.12 (2026-11-21)
+
+- **Fullscreen Aspect-Ratio Fix**: Fixed 4-sided letterboxing on lower-resolution or non-16:9 videos (e.g., 592p, 21:9, 10:9) so `<video>` scales cleanly to fill the screen (`w-full h-full object-contain`).
+- **Player Subtitle Playback**: Added on-the-fly SRT→WebVTT subtitle streaming (`/api/file/{file_id}/subtitle` and `/api/public-board/files/{file_id}/subtitle`), CC language track selector, `C` shortcut toggle, and a customizable caption overlay (font size, font family, text color, background opacity, and vertical position).
+- **Dedicated Subtitles Settings Tab**: Added a **Subtitles** tab in Account Settings to configure server-wide automatic subtitle co-downloading (multi-language selection, SRT/VTT format, auto-generated captions) across Web UI, browser extension, and Telegram bot, alongside browser player display preferences.
+- **Clean Library Subtitle Display**: Fixed subtitle file size and thumbnail metadata, hid standalone subtitles from `All Types` (shown cleanly in the `Subtitle` tab with dedicated `SRT · KO` cards), and added `CC` badges to videos with matching subtitles.
+
 ### v1.1.11 (2026-11-21)
 
 - **Multi-View Library & Public Board**: Added Grid, List (with sortable column headers), and Folder views (actual NAS paths plus grouping by Month, Site, or Uploader) with full file action parity across every view.
@@ -2024,29 +2190,25 @@ This project is developed and maintained as a personal project.
 - **Per-Request File Isolation and Result Preservation**: Separates working files by request and preserves every result file produced by a single request
 
 ### v1.1.7 (2026-01-05)
-- **Video Metadata Display**: Added video metadata viewing feature in library
+- **Video Metadata Display**: Added video metadata viewing in library
   - Resolution badge display (top-right of thumbnail)
   - Detailed metadata modal (resolution, codec, bitrate, framerate)
   - Automatic metadata extraction during download
   - Batch metadata extraction for existing files (Super Admin)
   - Improved resolution display for vertical videos
 
-### v1.1.6 (2025-12-04)
+### v1.1.6 (2024-12-04)
 - **File Rename**: Added file rename functionality in library
   - Security validation (path traversal prevention, invalid character filtering)
   - Automatic file extension preservation
   - Duplicate filename detection
   - Real-time input validation
   - Full Korean/English support
-  - **Thumbnail sync rename**: Thumbnails are renamed together with video files
 - **Download Folder Organization**: Added user-configurable folder organization
   - Root, date-based, site-based, and combined modes
   - Two-step selection UI
   - Telegram bot integration
-- **Bug Fixes**:
-  - Improved thumbnail deletion logic (support for all image formats)
-  - Fixed thumbnail local storage (use local file path instead of original URL)
-  - Improved thumbnail rename logic during file rename
+- **Bug Fixes**: Improved thumbnail deletion logic (support for all image formats)
 
 ### v1.1.5 (2025-11-24)
 - Wiki documentation added (Korean/English)
@@ -2119,6 +2281,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-11-21<br>
-**Version:** 1.1.11<br>
+**Last Updated:** 2026-11-21
+**Version:** 1.1.12
 **Documentation Version:** 1.1
