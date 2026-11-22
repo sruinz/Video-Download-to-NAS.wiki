@@ -2150,6 +2150,12 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.13 (2026-11-22)
+
+- **Integrated Video Memo / Description**: Added an editable **Memo / Description** section inside the Video Info modal with XSS-safe clickable URLs, collapsible long-text view, one-click copy, and full library search across filenames and memos.
+- **Save Settings Tab & Optional Description Auto-Save**: Expanded Account Settings → **Save Settings** with an optional **Auto-save video description on download** toggle (default OFF) that stores standard `yt-dlp` description metadata across Web UI, browser extension, and Telegram bot downloads without overwriting manually edited memos.
+- **Subtle Info Icon Indicator**: Highlighted the `i` info button in cyan on grid cards and list rows when a file has a saved memo or description.
+
 ### v1.1.12 (2026-11-21)
 
 - **Fullscreen Aspect-Ratio Fix**: Fixed 4-sided letterboxing on lower-resolution or non-16:9 videos (e.g., 592p, 21:9, 10:9) so `<video>` scales cleanly to fill the screen (`w-full h-full object-contain`).
@@ -2282,5 +2288,5 @@ A: This project is for personal use. Commercial use is not recommended and must 
 ---
 
 **Last Updated:** 2026-11-21
-**Version:** 1.1.12
+**Version:** 1.1.13
 **Documentation Version:** 1.1
