@@ -2150,6 +2150,11 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.13-1 (2026-11-22)
+
+- **Mobile List View Layout Fix**: Fixed horizontal overflow in mobile List View caused by missing `w-full min-w-0` on `<main>`, which clipped the search/filter bar and pushed row action buttons off-screen.
+- **Mobile Responsive Polish**: Added clean filename truncation, a dedicated mobile metadata line, left-aligned mobile action buttons (`justify-start lg:justify-end`), and safe wrapping across filter bars, Public Board, and Folder View.
+
 ### v1.1.13 (2026-11-22)
 
 - **Integrated Video Memo / Description**: Added an editable **Memo / Description** section inside the Video Info modal with XSS-safe clickable URLs, collapsible long-text view, one-click copy, and full library search across filenames and memos.
@@ -2288,5 +2293,5 @@ A: This project is for personal use. Commercial use is not recommended and must 
 ---
 
 **Last Updated:** 2026-11-21
-**Version:** 1.1.13
+**Version:** 1.1.13-1
 **Documentation Version:** 1.1
