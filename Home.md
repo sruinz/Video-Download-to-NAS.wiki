@@ -2150,6 +2150,11 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.1.14 (2026-12-02)
+
+- **Full Frontend Security Patch (`npm audit`: 0 vulnerabilities)**: Upgraded `vite` to `^6.4.6` (`6.4.6`), `@vitejs/plugin-react` to `^4.7.0`, `i18next` to `^26.7.2`, and `react-i18next` to `^17.1.13`, removed unused `react-router-dom`, patched transitive dependencies (`follow-redirects@1.16.3`, `postcss-selector-parser@6.1.6`, `source-map-js@1.3.0`), and committed `package-lock.json` (keeping `node:18-alpine` compatibility).
+- **Dev Server Binding Hardening**: Changed `server.host` in `vite.config.js` from `'0.0.0.0'` to `'127.0.0.1'` so local development sessions do not bind to external interfaces by default.
+
 ### v1.1.13-1 (2026-11-22)
 
 - **Mobile List View Layout Fix**: Fixed horizontal overflow in mobile List View caused by missing `w-full min-w-0` on `<main>`, which clipped the search/filter bar and pushed row action buttons off-screen.
@@ -2293,5 +2298,5 @@ A: This project is for personal use. Commercial use is not recommended and must 
 ---
 
 **Last Updated:** 2026-11-21
-**Version:** 1.1.13-1
+**Version:** 1.1.14
 **Documentation Version:** 1.1
