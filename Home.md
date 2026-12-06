@@ -2150,6 +2150,12 @@ This project is developed and maintained as a personal project.
 
 ## Changelog
 
+### v1.2.0 (2026-12-06)
+
+- **3-Tier Playlist & YouTube Auto-Mix Controls**: Separate Super Admin system toggles, max-item limits (Super Admin unlimited), rate-limit behavior (`stop` default / `wait`), role & per-user permissions (`can_download_playlist`, `can_download_mix`, default OFF except Super Admin), and user Save Settings toggles (default OFF).
+- **Item-by-Item Immediate Finalization & Quota/Rate-Limit Enforcement**: Playlists decompose into per-item downloads that move immediately out of `.vdtn-tmp` into the final folder and DB, enforce `storage_quota_gb` and per-item rate limits, and yield the execution lock between items.
+- **Download Cancellation, Queue WebSocket Sync, Startup `.vdtn-tmp` Cleanup & Log Optimization**: Added `POST /api/download/{id}/cancel` with queue Cancel button, fixed WebSocket connection replacement & active-download re-sync on reload/tab switch, added HLS fragment progress fallback, startup orphan `.vdtn-tmp` cleanup, ~97% progress log reduction, and Telegram `RetryAfter` flood backoff.
+
 ### v1.1.14 (2026-12-02)
 
 - **Full Frontend Security Patch (`npm audit`: 0 vulnerabilities)**: Upgraded `vite` to `^6.4.6` (`6.4.6`), `@vitejs/plugin-react` to `^4.7.0`, `i18next` to `^26.7.2`, and `react-i18next` to `^17.1.13`, removed unused `react-router-dom`, patched transitive dependencies (`follow-redirects@1.16.3`, `postcss-selector-parser@6.1.6`, `source-map-js@1.3.0`), and committed `package-lock.json` (keeping `node:18-alpine` compatibility).
@@ -2297,6 +2303,6 @@ A: This project is for personal use. Commercial use is not recommended and must 
 
 ---
 
-**Last Updated:** 2026-11-21
-**Version:** 1.1.14
+**Last Updated:** 2026-12-06
+**Version:** 1.2.0
 **Documentation Version:** 1.1
